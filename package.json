@@ -1,0 +1,31 @@
+{
+  "name": "ecommerce-meli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack e-commerce application for Mercado Libre challenge",
+  "author": "Bruno Rilla Santiago",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "yarn install && cd backend && yarn install && cd ../frontend && yarn install",
+    "dev:backend": "cd backend && yarn dev",
+    "dev:frontend": "cd frontend && yarn dev",
+    "dev": "concurrently \"yarn dev:backend\" \"yarn dev:frontend\"",
+    "build:backend": "cd backend && yarn build",
+    "build:frontend": "cd frontend && yarn build",
+    "build": "yarn build:backend && yarn build:frontend",
+    "test:backend": "cd backend && yarn test",
+    "test:frontend": "cd frontend && yarn test",
+    "test": "yarn test:backend && yarn test:frontend",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "docker:rebuild": "docker-compose down && docker-compose build && docker-compose up"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

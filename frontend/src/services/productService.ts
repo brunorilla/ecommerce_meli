@@ -1,7 +1,8 @@
 import axios from "axios";
 import {adaptProductList, adaptProductDetail} from "../adapters/productAdapter";
+import { config } from "../config/environment";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = config.API_URL;
 
 export const fetchProductsService = async (query?: string, category?: string) => {
     try {
