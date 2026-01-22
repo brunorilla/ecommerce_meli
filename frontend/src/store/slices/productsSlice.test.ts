@@ -80,8 +80,8 @@ describe("productsSlice", () => {
     });
 
     it("should handle fetchProductCategory.fulfilled", () => {
-        const action = { type: fetchProductCategory.fulfilled.type, payload: [{ id: "cat1", name: "Category 1" }] };
+        const action = { type: fetchProductCategory.fulfilled.type, payload: ["Category 1"] };
         const newState = productsReducer(initialState, action);
-        expect(newState.categories).toEqual([{ id: "cat1", name: "Category 1" }]);
+        expect(newState.categories).toEqual([{ id: "cat-0", name: "Category 1" }]);
     });
 });

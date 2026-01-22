@@ -1,21 +1,42 @@
-import express from "express";
+import express, { Application, Request, Response } from "express";
 import cors from "cors";
-import * as dotenv from "dotenv";
 import productRoutes from "./routes/ProductRoutes";
+import { errorHandler } from "./middleware/errorHandler";
+import { requestLogger } from "./middleware/requestLogger";
+import { config } from "./config";
 
-dotenv.config();
+const createApp = (): Application => {
+  const app = express();
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+  app.use(cors({ origin: config.cors.origin }));
+  app.use(express.json());
+  app.use(requestLogger);
 
-app.use("/api", productRoutes);
+  app.use("/api", productRoutes);
 
-app.get("/", (req, res) => {
-    res.send("API Mercado Libre Challenge funcionando 🚀");
+  app.get("/", (_req: Request, res: Response) => {
+    res.json({
+      status: "ok",
+      message: "API Mercado Libre Challenge",
+      version: "1.0.0",
+    });
+  });
+
+  app.get("/health", (_req: Request, res: Response) => {
+    res.json({ status: "healthy", timestamp: new Date().toISOString() });
+  });
+
+  app.use(errorHandler);
+
+  return app;
+};
+
+const app = createApp();
+
+app.listen(config.port, () => {
+  console.log(`Servidor corriendo en http://localhost:${config.port}`);
+  console.log(`Entorno: ${config.nodeEnv}`);
 });
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
+export { createApp };
+export default app;

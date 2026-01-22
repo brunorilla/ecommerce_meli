@@ -1,171 +1,259 @@
-# Challenge Mercado Libre
+# Mercado Libre E-commerce Challenge
 
-Este es un proyecto full stack de un e-commerce, desarrollado con un backend en **Node.js con Express** y un frontend en **React con Vite y Redux Toolkit**. El backend proporciona una API que consume datos de Mercado Libre, mientras que el frontend muestra los resultados de búsqueda y los detalles de los productos.
+Aplicación full stack de e-commerce que consume la API de Mercado Libre, permitiendo buscar productos y ver sus detalles. Desarrollada con arquitectura limpia y buenas prácticas de desarrollo.
 
-## Tecnologías utilizadas
+## Características
+
+- Búsqueda de productos por texto o categoría
+- Vista detallada de productos con descripción
+- Navegación por categorías (breadcrumb)
+- Soporte multiidioma (Español, Inglés, Portugués)
+- Diseño responsive
+- Lazy loading de páginas
+- Manejo centralizado de errores
+- Tests unitarios
+
+## Tecnologías
 
 ### Backend
 
-- Node.js
-- Express
-- TypeScript
-- Jest para testing
-- Axios para llamadas HTTP
+| Tecnología | Versión | Uso |
+|------------|---------|-----|
+| Node.js | 18+ | Runtime |
+| Express | 4.21 | Framework HTTP |
+| TypeScript | 5.7 | Tipado estático |
+| Jest | 29.7 | Testing |
+| Axios | 1.7 | Cliente HTTP |
 
 ### Frontend
 
-- React
-- Vite
-- Redux Toolkit
-- React Router DOM
-- TailwindCSS
-- Styled Components
-- i18next para internacionalización
-- Vitest y Testing Library para tests
+| Tecnología | Versión | Uso |
+|------------|---------|-----|
+| React | 19.0 | UI Library |
+| Vite | 6.1 | Build tool |
+| Redux Toolkit | 2.5 | Estado global |
+| React Router | 7.1 | Routing |
+| TailwindCSS | 4.0 | Estilos |
+| i18next | 24.2 | Internacionalización |
+| Vitest | 3.0 | Testing |
 
----
+## Requisitos
 
-## 🛠️ Instalación y configuración
+- Node.js >= 18
+- Yarn o npm
 
-### 1️⃣ Clonar el repositorio
+## Instalación
 
-```sh
-git clone https://github.com/tu-usuario/tu-repositorio.git
-cd ecommerce
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/ecommerce_meli.git
+cd ecommerce_meli
 ```
 
-### 2️⃣ Configurar el backend
+### 2. Backend
 
-####  Instalar dependencias
-
-```sh
+```bash
 cd backend
-yarn
+yarn install
 ```
 
-####  Configurar variables de entorno
-
-Crear un archivo `.env` en la carpeta `backend` con las siguientes variables:
+Crear archivo `.env`:
 
 ```env
 PORT=5000
+NODE_ENV=development
+MELI_API_URL=https://api.mercadolibre.com
+MELI_SITE_ID=MLA
+AUTHOR_NAME=Tu Nombre
+AUTHOR_LASTNAME=Tu Apellido
 ```
 
-####  Ejecutar el backend en modo desarrollo
+### 3. Frontend
 
-```sh
-yarn dev
+```bash
+cd frontend
+yarn install
 ```
 
-El backend se ejecutará en `http://localhost:5000`.
-
-####  Construir y ejecutar el backend en producción
-
-```sh
-yarn build
-yarn start
-```
-
-####  Ejecutar tests en el backend
-
-```sh
-yarn test
-```
-
----
-
-### 3️⃣ Configurar el frontend
-
-####  Instalar dependencias
-
-```sh
-cd ../frontend
-yarn
-```
-
-####  Configurar variables de entorno
-
-Crear un archivo `.env` en la carpeta `frontend` con las siguientes variables:
+Crear archivo `.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-####  Ejecutar el frontend en modo desarrollo
+## Comandos
 
-```sh
-yarn dev
+### Backend
+
+| Comando | Descripción |
+|---------|-------------|
+| `yarn dev` | Inicia servidor en modo desarrollo |
+| `yarn build` | Compila TypeScript a JavaScript |
+| `yarn start` | Ejecuta el servidor en producción |
+| `yarn test` | Ejecuta tests con Jest |
+
+### Frontend
+
+| Comando | Descripción |
+|---------|-------------|
+| `yarn dev` | Inicia servidor de desarrollo |
+| `yarn build` | Build para producción |
+| `yarn preview` | Preview del build |
+| `yarn test` | Ejecuta tests con Vitest |
+| `yarn coverage` | Genera reporte de cobertura |
+| `yarn lint` | Ejecuta ESLint |
+
+## Estructura del Proyecto
+
+```
+ecommerce_meli/
+├── backend/
+│   ├── src/
+│   │   ├── config/          # Configuración y constantes
+│   │   ├── controllers/     # Controladores HTTP
+│   │   ├── domain/          # Tipos e interfaces
+│   │   ├── infrastructure/  # Servicios externos
+│   │   ├── middleware/      # Middleware (errores, logging)
+│   │   ├── routes/          # Definición de rutas
+│   │   └── index.ts         # Punto de entrada
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── adapters/        # Transformación de datos
+│   │   ├── components/      # Componentes React
+│   │   ├── config/          # Configuración y constantes
+│   │   ├── hooks/           # Custom hooks
+│   │   ├── locales/         # Traducciones (i18n)
+│   │   ├── pages/           # Páginas/vistas
+│   │   ├── services/        # Servicios de API
+│   │   ├── store/           # Redux store
+│   │   ├── types/           # Tipos TypeScript
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── .editorconfig
+├── .gitignore
+└── README.md
 ```
 
-El frontend se ejecutará en `http://localhost:5173` por defecto.
-
-####  Construir el frontend para producción
-
-```sh
-yarn build
-```
-
-####  Ejecutar tests en el frontend
-
-```sh
-yarn test
-```
-
----
-
-##  Estructura del Proyecto
-
-```
- ecommerce
- ┣  backend
- ┃ ┣  src
- ┃ ┃ ┣  controllers
- ┃ ┃ ┣  infrastructure
- ┃ ┃ ┣  services
- ┃ ┃ ┣  tests
- ┃ ┃ ┣  index.ts
- ┃ ┃ ┗  app.ts
- ┃ ┣  package.json
- ┃ ┣  tsconfig.json
- ┃ ┣  jest.config.js
- ┃ ┗  .env
- ┣  frontend
- ┃ ┣  src
- ┃ ┃ ┣  components
- ┃ ┃ ┣  hooks
- ┃ ┃ ┣  pages
- ┃ ┃ ┣  store
- ┃ ┃ ┣  styles
- ┃ ┃ ┣  tests
- ┃ ┃ ┣  main.tsx
- ┃ ┃ ┗  App.tsx
- ┃ ┣  package.json
- ┃ ┣  tsconfig.json
- ┃ ┣  vite.config.ts
- ┃ ┗  .env
- ┣  README.md
- ┗  .gitignore
-```
-
----
-
-##  Endpoints de la API
+## API Endpoints
 
 ### Búsqueda de productos
 
-```
-GET /api/items?q=:query
+```http
+GET /api/items?q={query}
+GET /api/items?category={categoryId}
 ```
 
-**Ejemplo:** `GET http://localhost:5000/api/items?q=iphone`
+**Respuesta:**
+
+```json
+{
+  "author": {
+    "name": "string",
+    "lastname": "string"
+  },
+  "categories": [
+    { "id": "string", "name": "string" }
+  ],
+  "items": [
+    {
+      "id": "string",
+      "title": "string",
+      "price": {
+        "currency": "string",
+        "amount": 0,
+        "decimals": 0
+      },
+      "picture": "string",
+      "condition": "new|used",
+      "free_shipping": true,
+      "location": "string"
+    }
+  ]
+}
+```
 
 ### Detalle de producto
 
+```http
+GET /api/items/{id}
 ```
-GET /api/items/:id
+
+**Respuesta:**
+
+```json
+{
+  "author": {
+    "name": "string",
+    "lastname": "string"
+  },
+  "item": {
+    "id": "string",
+    "title": "string",
+    "price": {
+      "currency": "string",
+      "amount": 0,
+      "decimals": 0
+    },
+    "picture": "string",
+    "condition": "new|used",
+    "free_shipping": true,
+    "sold_quantity": 0,
+    "description": "string",
+    "categories": []
+  }
+}
 ```
 
-**Ejemplo:** `GET http://localhost:5000/api/items/MLA12345`
+### Health Check
 
----
+```http
+GET /health
+```
 
+## Arquitectura
+
+### Backend
+
+El backend sigue una arquitectura en capas:
+
+- **Controllers**: Manejan las solicitudes HTTP y respuestas
+- **Infrastructure**: Contiene la lógica de integración con APIs externas
+- **Domain**: Define las interfaces y tipos del dominio
+- **Middleware**: Manejo centralizado de errores y logging
+
+### Frontend
+
+El frontend implementa:
+
+- **Redux Toolkit** para el manejo de estado global
+- **Lazy loading** de páginas para mejor rendimiento
+- **Adaptadores** para transformar datos del backend
+- **Custom hooks** para encapsular lógica de negocio
+
+## Testing
+
+### Backend
+
+```bash
+cd backend
+yarn test
+```
+
+### Frontend
+
+```bash
+cd frontend
+yarn test
+yarn coverage  # Con reporte de cobertura
+```
+
+## Licencia
+
+MIT

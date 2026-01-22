@@ -1,13 +1,9 @@
-import express from "express";
+import { Router } from "express";
 import { ProductController } from "../controllers/ProductController";
 
-const router = express.Router();
+const router = Router();
 
-router.get("/items", async (req, res) => {
-    await ProductController.search(req, res);
-});
-router.get("/items/:id", async (req, res) => {
-    await ProductController.getDetail(req, res);
-});
+router.get("/items", ProductController.search);
+router.get("/items/:id", ProductController.getDetail);
 
 export default router;
